@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить товар — Админ-панель</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .checkbox-group { display: flex; gap: 20px; margin: 20px 0; }
+        .checkbox-group label { display: flex; align-items: center; gap: 8px; }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-container">
+            <h1>Админ-панель — Добавить товар</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="auth-container" style="max-width:800px;">
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>Название товара *</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="productDescription" rows="4" style="width:100%;padding:12px;border:1px solid #dfe6e9;border-radius:8px;"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Цена (₽) *</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Категория *</label>
+                        <select id="productCategory" required>
+                            <option value="">Выберите категорию</option>
+                            <option value="vinyl">Виниловые пластинки</option>
+                            <option value="player">Проигрыватели</option>
+                            <option value="acoustic">Акустика</option>
+                            <option value="hifi">Hi-Fi системы</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Бренд</label>
+                        <input type="text" id="productBrand">
+                    </div>
+                    <div class="form-group">
+                        <label>Остаток на складе</label>
+                        <input type="number" id="productStock" min="0" value="0">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Скидка (%)</label>
+                        <input type="number" id="productDiscount" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>URL изображения</label>
+                        <input type="url" id="productImage" placeholder="https://...">
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="productNew">
+                        Новый товар
+                    </label>
+                    <label>
+                        <input type="checkbox" id="productHit">
+                        Хит продаж
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn">Добавить товар</button>
+                <a href="admin.html" class="btn btn-secondary" style="margin-top:10px;display:inline-block;text-align:center;">Отмена</a>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const data = {
+            name: document.getElementById('productName').value,
+            description: document.getElementById('productDescription').value,
+            price: parseFloat(document.getElementById('productPrice').value),
+            category: document.getElementById('productCategory').value,
+            brand: document.getElementById('productBrand').value,
+            stock: parseInt(document.getElementById('productStock').value),
+            discount_percent: parseInt(document.getElementById('productDiscount').value),
+            image_url: document.getElementById('productImage').value,
+            is_new: document.getElementById('productNew').checked,
+            is_hit: document.getElementById('productHit').checked
+        };
+        
+        try {
+            const res = await fetch('api/admin_products.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            
+            if (result.success) {
+                alert('✓ Товар успешно добавлен!');
+                window.location.href = 'admin.html';
+            } else {
+                alert('Ошибка: ' + (result.error || 'Неизвестная ошибка'));
+            }
+        } catch (err) {
+            alert('Ошибка соединения с сервером');
+        }
+    });
+    </script>
+</body>
+</html>

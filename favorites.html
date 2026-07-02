@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное — Аудиотопия</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">◉</div>
+                <span>Аудиотопия</span>
+            </a>
+            <nav class="nav">
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?category=vinyl">Винил</a>
+                <a href="catalog.html?category=acoustic">Акустика</a>
+                <a href="catalog.html?category=hifi">Hi-Fi</a>
+            </nav>
+            <div class="search-box">
+                <form class="search-form">
+                    <input type="text" class="search-input" placeholder="Поиск товаров...">
+                </form>
+            </div>
+            <div class="header-icons">
+                <a href="favorites.html" class="icon-btn">♥<span class="badge" id="favCount">0</span></a>
+                <a href="cart.html" class="icon-btn">🛒<span class="badge" id="cartCount">0</span></a>
+                <a href="login.html" class="icon-btn">👤</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Контент -->
+    <div class="container">
+        <div class="favorites-header">
+            <h1 class="page-title">❤️ Избранное</h1>
+            <span class="found-count" id="favoritesCount">0 товаров</span>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="favorites-filters">
+            <div class="filter-group">
+                <label>📂 Категория</label>
+                <select id="filterCategory" class="filter-select">
+                    <option value="">Все категории</option>
+                    <option value="vinyl">Виниловые пластинки</option>
+                    <option value="player">Проигрыватели</option>
+                    <option value="acoustic">Акустика</option>
+                    <option value="hifi">Hi-Fi системы</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>💰 Цена</label>
+                <select id="filterPrice" class="filter-select">
+                    <option value="">Любая</option>
+                    <option value="asc">По возрастанию</option>
+                    <option value="desc">По убыванию</option>
+                    <option value="0-5000">до 5 000 ₽</option>
+                    <option value="5000-10000">5 000 - 10 000 ₽</option>
+                    <option value="10000-50000">10 000 - 50 000 ₽</option>
+                    <option value="50000+">от 50 000 ₽</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>🏷️ Бренд</label>
+                <select id="filterBrand" class="filter-select">
+                    <option value="">Все бренды</option>
+                    <option value="Pink Floyd Records">Pink Floyd Records</option>
+                    <option value="Audio-Technica">Audio-Technica</option>
+                    <option value="Apple Records">Apple Records</option>
+                    <option value="Atlantic Records">Atlantic Records</option>
+                    <option value="Marshall">Marshall</option>
+                    <option value="Sony">Sony</option>
+                    <option value="JBL">JBL</option>
+                    <option value="Denon">Denon</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>📦 Тип</label>
+                <select id="filterType" class="filter-select">
+                    <option value="">Все типы</option>
+                    <option value="new">Новинки</option>
+                    <option value="hit">Хиты</option>
+                    <option value="discount">Со скидкой</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>🔍 Поиск</label>
+                <input type="text" id="filterSearch" class="filter-search" placeholder="Название товара...">
+            </div>
+
+            <button class="btn btn-small btn-reset" onclick="resetFilters()">Сбросить</button>
+        </div>
+
+        <!-- Товары -->
+        <div id="favoritesContainer" class="products-grid">
+            <div class="cart-empty" style="grid-column: 1/-1;">
+                <div class="cart-empty-icon">❤️</div>
+                <h2>Загрузка...</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Каталог</h3>
+                <ul>
+                    <li><a href="catalog.html?category=vinyl">Виниловые пластинки</a></li>
+                    <li><a href="catalog.html?category=player">Проигрыватели</a></li>
+                    <li><a href="catalog.html?category=acoustic">Акустика</a></li>
+                    <li><a href="catalog.html?category=hifi">Hi-Fi системы</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Покупателям</h3>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат</a></li>
+                    <li><a href="#">Гарантия</a></li>
+                    <li><a href="#">Отзывы</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Компания</h3>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Магазины</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><a href="tel:88005553535">8 (800) 555-35-35</a></li>
+                    <li><a href="mailto:info@audiotopia.ru">info@audiotopia.ru</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Аудиотопия. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

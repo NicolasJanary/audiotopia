@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар — Аудиотопия</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">◉</div>
+                <span>Аудиотопия</span>
+            </a>
+            <nav class="nav">
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html?category=vinyl">Винил</a>
+                <a href="catalog.html?category=acoustic">Акустика</a>
+                <a href="catalog.html?category=hifi">Hi-Fi</a>
+            </nav>
+            <div class="search-box">
+                <form class="search-form">
+                    <input type="text" class="search-input" placeholder="Поиск товаров...">
+                </form>
+            </div>
+            <div class="header-icons">
+                <a href="favorites.html" class="icon-btn">♥<span class="badge" id="favCount">0</span></a>
+                <a href="cart.html" class="icon-btn">🛒<span class="badge">0</span></a>
+                <a href="login.html" class="icon-btn">👤</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span class="product-name">Загрузка...</span>
+        </div>
+        
+        <div class="product-page">
+            <div class="product-image-large">
+                <div class="product-image-placeholder" style="width:200px;height:200px;font-size:80px;">🎵</div>
+            </div>
+            
+            <div class="product-details">
+                <h1 class="product-name">Загрузка...</h1>
+                <div class="product-rating-display">★★★★★ (0 отзывов)</div>
+                <div class="product-price-value">0 ₽</div>
+                
+                <div class="product-meta">
+                    <p><strong>Категория:</strong> <span class="product-category-display">—</span></p>
+                    <p><strong>Бренд:</strong> <span class="product-brand-display">—</span></p>
+                    <p><strong>Наличие:</strong> <span class="product-stock-display">—</span></p>
+                </div>
+                
+                <div class="product-description">
+                    <p>Загрузка описания...</p>
+                </div>
+                
+                <div class="product-actions">
+                    <button class="btn" onclick="addToCartFromProduct()">🛒 Добавить в корзину</button>
+                    <button class="btn btn-secondary" onclick="toggleFavoriteFromProduct()">♥ В избранное</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Каталог</h3>
+                <ul>
+                    <li><a href="catalog.html?category=vinyl">Виниловые пластинки</a></li>
+                    <li><a href="catalog.html?category=player">Проигрыватели</a></li>
+                    <li><a href="catalog.html?category=acoustic">Акустика</a></li>
+                    <li><a href="catalog.html?category=hifi">Hi-Fi системы</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><a href="tel:88005553535">8 (800) 555-35-35</a></li>
+                    <li><a href="mailto:info@audiotopia.ru">info@audiotopia.ru</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Аудиотопия. Все права защищены.</div>
+    </footer>
+
+    <script>
+    function addToCartFromProduct() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        if (productId) addToCart(productId);
+    }
+    
+    function toggleFavoriteFromProduct() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        if (productId) toggleFavorite(productId);
+    }
+    </script>
+</body>
+</html>
